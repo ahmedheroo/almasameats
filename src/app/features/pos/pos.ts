@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject, ViewChild, ElementRef, OnInit } from '@angular/core';
+import { Component, signal, computed, inject, ViewChild, ElementRef, effect, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../../core/services/cart.service';
 import { ProductService } from '../../core/services/product.service';
@@ -9,6 +9,7 @@ import { Product, Invoice, PaymentMethod, Branch } from '../../core/models';
 import { ArabicDatePipe } from '../../shared/pipes/date.pipe';
 import { ArabicTimePipe } from '../../shared/pipes/time.pipe';
 import { encodeZatcaQr, formatZatcaTimestamp, formatZatcaAmount } from '../../core/utils/zatca-qr';
+import { printPage } from '../../core/utils/native';
 import QRCode from 'qrcode';
 
 @Component({
@@ -18,7 +19,7 @@ import QRCode from 'qrcode';
   templateUrl: './pos.html',
   styleUrl: './pos.scss'
 })
-export class Pos implements OnInit {
+export class Pos {
   @ViewChild('printArea') printArea!: ElementRef;
   cartService = inject(CartService);
   private productService = inject(ProductService);
@@ -59,12 +60,20 @@ export class Pos implements OnInit {
     return Math.max(0, Math.round((sub - disc + tax) * 100) / 100);
   });
 
-  ngOnInit(): void {
-    this.filteredProducts.set(this.productService.getActiveProducts());
-    const firstBranch = this.activeBranches()[0];
-    if (firstBranch) {
-      this.selectedBranchId.set(firstBranch.id);
-    }
+  constructor() {
+    // Products and settings may still be loading when this page opens, so
+    // refresh the grid and the default branch whenever they change.
+    effect(() => {
+      this.productService.products();
+      untracked(() => this.onSearch());
+    });
+    effect(() => {
+      const branches = this.activeBranches();
+      const selected = untracked(() => this.selectedBranchId());
+      if (branches.length > 0 && !branches.some(b => b.id === selected)) {
+        this.selectedBranchId.set(branches[0].id);
+      }
+    });
   }
 
   onSearch(): void {
@@ -118,7 +127,7 @@ export class Pos implements OnInit {
     this.toast.success('تم إتمام البيع بنجاح');
 
     await this.renderQrForPrint();
-    window.print();
+    await printPage(`invoice-${this.lastInvoice.invoiceNumber}`);
   }
 
   private async renderQrForPrint(): Promise<void> {

@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { shareFile } from '../../core/utils/native';
 import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -157,7 +159,7 @@ export class Reports implements OnInit {
     // after changing a filter.
     this.buildReport();
 
-    import('xlsx').then((mod: any) => {
+    import('xlsx').then(async (mod: any) => {
       const XLSX = mod.default || mod;
       const rows = this.reportRows();
       const s = this.summary();
@@ -189,7 +191,11 @@ export class Reports implements OnInit {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'التقرير');
     const fileName = `تقرير_مبيعات_${this.fromDate || 'كل'}_${this.toDate || 'الآن'}.xlsx`;
-      XLSX.writeFile(wb, fileName);
+      if (Capacitor.isNativePlatform()) {
+        await shareFile(fileName, XLSX.write(wb, { type: 'base64', bookType: 'xlsx' }));
+      } else {
+        XLSX.writeFile(wb, fileName);
+      }
       this.toast.success('تم تصدير التقرير بنجاح');
     }).catch(() => {
       this.toast.error('فشل تصدير التقرير');

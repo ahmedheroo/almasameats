@@ -21,7 +21,7 @@
 .user-role { font-size: 0.75rem; opacity: 0.6; }
 .logout-btn { color: #f87171 !important; }
 .logout-btn:hover { background: rgba(239, 68, 68, 0.15) !important; }
-.main-content { flex: 1; margin-right: 250px; padding: 1.5rem; padding-bottom: 2rem; transition: margin-right 0.3s ease; min-height: 100vh; }
+.main-content { flex: 1; min-width: 0; margin-right: 250px; padding: 1.5rem; padding-bottom: 2rem; transition: margin-right 0.3s ease; min-height: 100vh; }
 .sidebar.collapsed ~ .main-content { margin-right: 70px; }
 .mobile-nav { display: none; }
 @media (max-width: 1024px) {

@@ -49,7 +49,7 @@
 <!-- Add Expense Modal -->
 @if (showAddModal) {
   <div class="modal-overlay" (click)="showAddModal = false">
-    <div class="modal-panel" (click)="$event.stopPropagation()" style="width:420px">
+    <div class="modal-panel" (click)="$event.stopPropagation()" style="width:420px;max-width:calc(100vw - 2rem)">
       <div class="modal-header">
         <h3>إضافة مصروف جديد</h3>
         <button class="close-btn" (click)="showAddModal = false"><i class="fas fa-times"></i></button>

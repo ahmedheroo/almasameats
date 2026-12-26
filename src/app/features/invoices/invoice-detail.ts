@@ -6,6 +6,7 @@ import { Invoice } from '../../core/models';
 import { ArabicDatePipe } from '../../shared/pipes/date.pipe';
 import { ArabicTimePipe } from '../../shared/pipes/time.pipe';
 import { encodeZatcaQr, formatZatcaTimestamp, formatZatcaAmount } from '../../core/utils/zatca-qr';
+import { printPage } from '../../core/utils/native';
 import QRCode from 'qrcode';
 
 @Component({
@@ -110,7 +111,7 @@ export class InvoiceDetail implements OnInit {
     if (url) {
       await this.waitForQrImage(url);
     }
-    window.print();
+    await printPage(`invoice-${this.invoice()?.invoiceNumber ?? ''}`);
   }
 
   private async waitForQrImage(url: string): Promise<void> {

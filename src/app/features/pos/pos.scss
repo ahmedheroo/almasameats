@@ -103,4 +103,5 @@
   .pos-layout { height: auto; min-height: calc(100vh - 5rem); }
   .products-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
   .search-bar { flex-direction: column; }
+  .branch-select { flex: 0 0 auto; }
 }
