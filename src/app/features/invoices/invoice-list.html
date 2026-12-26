@@ -17,7 +17,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (inv of filteredInvoices(); track inv.id) {
+      @for (inv of currentPageData; track inv.id) {
         <tr>
           <td><strong>#{{ inv.invoiceNumber }}</strong></td>
           <td>{{ inv.createdAt | arabicDate }}</td>
@@ -34,4 +34,15 @@
       }
     </tbody>
   </table>
+  
+  @if (totalItems() > pageSize) {
+    <div class="pagination">
+      <button [disabled]="page() === 1" (click)="goToPage(page() - 1)">السابق</button>
+      @for (p of pageNumbers; track p) {
+        <button [class.active]="p === page()" (click)="goToPage(p)">{{ p }}</button>
+      }
+      <button [disabled]="page() === totalPages" (click)="goToPage(page() + 1)">التالي</button>
+      <span class="info">صفحة {{ page() }} من {{ totalPages }} — {{ totalItems() }} فاتورة</span>
+    </div>
+  }
 </div>

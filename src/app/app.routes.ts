@@ -19,6 +19,8 @@ export const routes: Routes = [
       { path: 'users/new', canActivate: [adminGuard], loadComponent: () => import('./features/users/user-form').then(m => m.UserForm) },
       { path: 'users/:id/edit', canActivate: [adminGuard], loadComponent: () => import('./features/users/user-form').then(m => m.UserForm) },
       { path: 'settings', canActivate: [adminGuard], loadComponent: () => import('./features/settings/settings').then(m => m.SettingsPage) },
+      { path: 'expenses', canActivate: [adminGuard], loadComponent: () => import('./features/expenses/expenses').then(m => m.Expenses) },
+      { path: 'reports', canActivate: [adminGuard], loadComponent: () => import('./features/reports/reports').then(m => m.Reports) },
     ]
   },
   { path: '**', redirectTo: '' }

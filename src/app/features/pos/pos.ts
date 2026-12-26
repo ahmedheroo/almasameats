@@ -117,25 +117,49 @@ export class Pos implements OnInit {
     this.showMobileCart = false;
     this.toast.success('تم إتمام البيع بنجاح');
 
-    setTimeout(async () => {
-      const qrEl = document.getElementById('qrCode');
-      if (qrEl && this.lastInvoice) {
-        const s = this.settings();
-        const qrBase64 = encodeZatcaQr({
-          sellerName: s.shopName,
-          vatNumber: s.taxId,
-          timestamp: formatZatcaTimestamp(this.lastInvoice.createdAt),
-          invoiceTotal: formatZatcaAmount(this.lastInvoice.total),
-          vatTotal: formatZatcaAmount(this.lastInvoice.taxAmount),
-        });
+    await this.renderQrForPrint();
+    window.print();
+  }
 
-        try {
-          const url = await QRCode.toDataURL(qrBase64, { width: 150, margin: 1 });
-          qrEl.innerHTML = `<img src="${url}" width="150" height="150">`;
-        } catch { /* ignore */ }
-      }
-    }, 100);
+  private async renderQrForPrint(): Promise<void> {
+    // Allow Angular to render the print-only invoice after lastInvoice is set.
+    await new Promise<void>(resolve => setTimeout(resolve, 0));
 
-    setTimeout(() => { window.print(); }, 300);
+    const qrEl = document.getElementById('qrCode');
+    const invoice = this.lastInvoice;
+    if (!qrEl || !invoice) return;
+
+    const s = this.settings();
+    const qrBase64 = encodeZatcaQr({
+      sellerName: s.shopName,
+      vatNumber: s.taxId,
+      timestamp: formatZatcaTimestamp(invoice.createdAt),
+      invoiceTotal: formatZatcaAmount(invoice.total),
+      vatTotal: formatZatcaAmount(invoice.taxAmount),
+    });
+
+    try {
+      const url = await QRCode.toDataURL(qrBase64, { width: 150, margin: 1 });
+      const image = new Image();
+      image.width = 150;
+      image.height = 150;
+      image.alt = 'QR كود';
+      image.src = url;
+      qrEl.replaceChildren(image);
+      await this.waitForImage(image);
+    } catch { /* print the receipt even if QR generation fails */ }
+  }
+
+  private async waitForImage(image: HTMLImageElement): Promise<void> {
+    if (!image.complete) {
+      await new Promise<void>(resolve => {
+        image.addEventListener('load', () => resolve(), { once: true });
+        image.addEventListener('error', () => resolve(), { once: true });
+      });
+    }
+
+    if (image.naturalWidth > 0) {
+      await image.decode?.().catch(() => undefined);
+    }
   }
 }

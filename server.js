@@ -305,20 +305,21 @@ app.post('/api/invoices', (req, res) => {
 
 app.get('/api/settings', (req, res) => {
   const settings = readJson('settings.json');
-  const defaults = {
-    shopName: 'مسالخ الماسية المضيئة للحوم',
-    address: 'الرياض - المملكة العربية السعودية',
-    phone: '0500468430',
-    taxId: '311940157300003',
-    taxRate: 15,
-    receiptWidth: '80mm',
-    logoUrl: '',
-    branches: [
-      { id: 'branch-1', name: 'فرع الرياض الرئيسي', address: 'الرياض - المملكة العربية السعودية', isActive: true },
-      { id: 'branch-2', name: 'فرع الإجراء', address: 'الإجراء - المملكة العربية السعودية', isActive: true }
-    ]
-  };
-  res.json(settings || defaults);
+  // const defaults = {
+  //   shopName: 'مسالخ الماسية المضيئة للحوم',
+  //   address: 'الرياض - المملكة العربية السعودية',
+  //   phone: '0500468430',
+  //   taxId: '311940157300003',
+  //   taxRate: 15,
+  //   receiptWidth: '80mm',
+  //   logoUrl: '',
+  //   branches: [
+  //     { id: 'branch-1', name: 'فرع الرياض الرئيسي', address: 'الرياض - المملكة العربية السعودية', isActive: true },
+  //     { id: 'branch-2', name: 'فرع الإجراء', address: 'الإجراء - المملكة العربية السعودية', isActive: true }
+  //   ]
+  // };
+  // res.json(settings || defaults);
+  res.json(settings);
 });
 
 app.put('/api/settings', (req, res) => {
@@ -326,6 +327,42 @@ app.put('/api/settings', (req, res) => {
   const updated = { ...current, ...req.body };
   writeJson('settings.json', updated);
   res.json(updated);
+});
+
+// ==================== EXPENSES ====================
+
+app.get('/api/expenses', (req, res) => {
+  const expenses = readJson('expenses.json') || [];
+  res.json(expenses);
+});
+
+app.post('/api/expenses', (req, res) => {
+  const expenses = readJson('expenses.json') || [];
+  const expense = {
+    id: req.body.id || generateId(),
+    title: req.body.title,
+    amount: req.body.amount,
+    branchId: req.body.branchId,
+    branchName: req.body.branchId ? (readJson('settings.json') || {}).branches?.find(b => b.id === req.body.branchId)?.name || '' : '',
+    description: req.body.description || '',
+    createdAt: new Date().toISOString()
+  };
+  expenses.unshift(expense);
+  writeJson('expenses.json', expenses);
+  res.json(expense);
+});
+
+app.delete('/api/expenses/:id', (req, res) => {
+  const expenses = readJson('expenses.json') || [];
+  const filtered = expenses.filter(e => e.id !== req.params.id);
+  writeJson('expenses.json', filtered);
+  res.json({ success: true });
+});
+
+app.get('/api/branches', (req, res) => {
+  const settings = readJson('settings.json') || {};
+  const branches = (settings.branches || []).filter(b => b.isActive).map(b => ({ id: b.id, name: b.name }));
+  res.json(branches);
 });
 
 // SPA fallback

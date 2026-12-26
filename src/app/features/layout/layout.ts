@@ -18,20 +18,24 @@ export class Layout {
   sidebarCollapsed = signal(false);
 
   allNavItems = [
-    { icon: 'fas fa-home', label: '\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629', route: '/dashboard', exact: true, adminOnly: true },
-    { icon: 'fas fa-cash-register', label: '\u0646\u0642\u0637\u0629 \u0627\u0644\u0628\u064A\u0639', route: '/pos', exact: false, adminOnly: false },
-    { icon: 'fas fa-box-open', label: '\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A', route: '/products', exact: false, adminOnly: true },
-    { icon: 'fas fa-file-invoice-dollar', label: '\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631', route: '/invoices', exact: false, adminOnly: true },
-    { icon: 'fas fa-users', label: '\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u0648\u0646', route: '/users', exact: false, adminOnly: true },
-    { icon: 'fas fa-cog', label: '\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A', route: '/settings', exact: false, adminOnly: true },
+    { icon: 'fas fa-home', label: 'الرئيسية', route: '/dashboard', exact: true, adminOnly: true },
+    { icon: 'fas fa-cash-register', label: 'نقطة البيع', route: '/pos', exact: false, adminOnly: false },
+    { icon: 'fas fa-box-open', label: 'المنتجات', route: '/products', exact: false, adminOnly: true },
+    { icon: 'fas fa-file-invoice-dollar', label: 'الفواتير', route: '/invoices', exact: false, adminOnly: true },
+    { icon: 'fas fa-users', label: 'المستخدمين', route: '/users', exact: false, adminOnly: true },
+    { icon: 'fas fa-wallet', label: 'المصروفات', route: '/expenses', exact: false, adminOnly: true },
+    { icon: 'fas fa-chart-bar', label: 'التقارير', route: '/reports', exact: false, adminOnly: true },
+    { icon: 'fas fa-cog', label: 'الاعدادات', route: '/settings', exact: false, adminOnly: true },
   ];
 
   allMobileNavItems = [
-    { icon: 'fas fa-home', label: '\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629', route: '/dashboard', exact: true, adminOnly: true },
-    { icon: 'fas fa-cash-register', label: '\u0627\u0644\u0628\u064A\u0639', route: '/pos', exact: false, adminOnly: false },
-    { icon: 'fas fa-box-open', label: '\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A', route: '/products', exact: false, adminOnly: true },
-    { icon: 'fas fa-file-invoice-dollar', label: '\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631', route: '/invoices', exact: false, adminOnly: true },
-    { icon: 'fas fa-cog', label: '\u0625\u0639\u062F\u0627\u062F\u0627\u062A', route: '/settings', exact: false, adminOnly: true },
+    { icon: 'fas fa-home', label: 'الرئيسية', route: '/dashboard', exact: true, adminOnly: true },
+    { icon: 'fas fa-cash-register', label: 'نقطة البيع', route: '/pos', exact: false, adminOnly: false },
+    { icon: 'fas fa-box-open', label: 'المنتجات', route: '/products', exact: false, adminOnly: true },
+    { icon: 'fas fa-file-invoice-dollar', label: 'الفواتير', route: '/invoices', exact: false, adminOnly: true },
+    { icon: 'fas fa-wallet', label: 'المصروفات', route: '/expenses', exact: false, adminOnly: true },
+    { icon: 'fas fa-chart-bar', label: 'التقارير', route: '/reports', exact: false, adminOnly: true },
+    { icon: 'fas fa-cog', label: 'الاعدادات', route: '/settings', exact: false, adminOnly: true },
   ];
 
   navItems = computed(() => {

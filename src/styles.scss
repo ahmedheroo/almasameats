@@ -277,6 +277,11 @@ tr:hover td {
 .font-bold { font-weight: 700; }
 
 /* ===== Print Styles ===== */
+@page {
+  size: 80mm auto;
+  margin: 0;
+}
+
 @media print {
   body * {
     visibility: hidden;

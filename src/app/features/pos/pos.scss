@@ -48,18 +48,29 @@
 .mobile-cart-items { flex: 1; overflow-y: auto; }
 /* Print Styles */
 .print-area { display: none; }
-.invoice-print { width: 80mm; padding: 3mm; font-family: 'Cairo', sans-serif; font-size: 10pt; direction: rtl; text-align: right; }
+.invoice-print {
+  width: 80mm;
+  padding: 3mm;
+  font-family: 'Cairo', sans-serif;
+  font-size: 10pt;
+  direction: rtl;
+  text-align: right;
+  color: #000;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 .inv-header, .inv-meta, .inv-totals, .inv-footer { text-align: center; }
 .inv-logo { margin-bottom: 3mm; }
 .inv-logo img { max-width: 40mm; max-height: 15mm; object-fit: contain; }
 .inv-header { margin-bottom: 5mm; }
 .inv-shop { font-size: 14pt; font-weight: 800; }
-.inv-branch { font-size: 8pt; color: #555; margin-top: 1mm; }
-.inv-addr, .inv-phone, .inv-taxid { font-size: 8pt; color: #555; }
+.inv-branch { font-size: 8pt; color: #000; margin-top: 1mm; }
+.inv-addr, .inv-phone, .inv-taxid { font-size: 8pt; color: #000; }
 .inv-meta { font-size: 9pt; margin-bottom: 3mm; }
-.inv-divider { border: none; border-top: 1px dashed #ccc; margin: 3mm 0; }
+.inv-divider { border: none; border-top: 1px dashed #000; margin: 3mm 0; }
 .inv-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
-.inv-table th, .inv-table td { padding: 1.5mm; border-bottom: 1px solid #eee; text-align: right; }
+.inv-table th, .inv-table td { padding: 1.5mm; border-bottom: 1px solid #000; text-align: right; }
 .inv-table th { font-weight: 700; }
 .inv-row { display: flex; justify-content: space-between; font-size: 10pt; padding: 1mm 0; }
 .inv-total { font-weight: 800; font-size: 12pt; border-top: 1px solid #333; margin-top: 2mm; padding-top: 2mm; }
@@ -67,10 +78,18 @@
 .inv-footer p { margin: 1mm 0; }
 .inv-shop-name { font-weight: 700; }
 .qr-code { width: 30mm; height: 30mm; margin: 3mm auto; }
+.qr-code img { display: block; width: 30mm; height: 30mm; image-rendering: pixelated; }
 @media print {
   .pos-layout, .mobile-cart-toggle, .mobile-cart-overlay { display: none !important; }
   .print-area { display: block !important; }
-  .invoice-print { display: block !important; width: 80mm; }
+  .invoice-print {
+    display: block !important;
+    width: 80mm;
+    color: #000 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
 @media (max-width: 1024px) {
   .pos-layout { flex-direction: column; height: auto; }
